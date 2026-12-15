@@ -1,0 +1,93 @@
+import { useEffect, useState } from "react";
+
+import { Left } from "neetoicons";
+import { Typography } from "neetoui";
+import { useHistory, useParams } from "react-router-dom";
+
+import Carousel from "./Carousel";
+
+import productsApi from "../../apis/products";
+import { Header, PageLoader, PageNotFound } from "../commons";
+
+const Product = () => {
+  const { slug } = useParams();
+  const history = useHistory();
+
+  const [product, setProduct] = useState({});
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+
+  const fetchProduct = async () => {
+    try {
+      const product = await productsApi.show(slug);
+
+      const updatedProduct = {
+        ...product,
+        imageUrls:
+          product.imageUrls?.length > 0
+            ? product.imageUrls
+            : product.imageUrl
+            ? [product.imageUrl]
+            : [],
+      };
+
+      setProduct(updatedProduct);
+    } catch (error) {
+      console.error("Error fetching product:", error);
+      setIsError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    setIsLoading(true);
+    setIsError(false);
+    fetchProduct();
+  }, [slug]);
+
+  if (isLoading) {
+    return <PageLoader />;
+  }
+
+  if (isError) {
+    return <PageNotFound />;
+  }
+
+  const { name, mrp, offerPrice, imageUrls } = product;
+
+  const discountPercentage = mrp
+    ? (((mrp - offerPrice) / mrp) * 100).toFixed(0)
+    : 0;
+
+  return (
+    <div className="flex flex-col">
+      <Header title={name} />
+      <div className="m-2">
+        <div className="flex items-center">
+          <Left
+            className="mr-6 cursor-pointer"
+            onClick={() => history.goBack()}
+          />
+          <Typography style="h1" weight="semibold">
+            {name}
+          </Typography>
+        </div>
+        <hr className="neeto-ui-bg-black h-1" />
+      </div>
+      <div className="flex flex-col items-center justify-center p-6">
+        <Carousel imageUrls={imageUrls} title={name} />
+        <div className="mt-6 flex flex-col items-center gap-2">
+          <Typography style="h2" weight="semibold">
+            {name}
+          </Typography>
+          <Typography>MRP: ${mrp}</Typography>
+          <Typography weight="semibold">Offer Price: ${offerPrice}</Typography>
+          <Typography>{discountPercentage}% off</Typography>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Product;
