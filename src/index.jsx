@@ -1,6 +1,7 @@
 import React from "react";
 
 import { createRoot } from "react-dom/client";
+import { QueryClientProvider } from "react-query";
 import { BrowserRouter } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 
@@ -10,6 +11,7 @@ import "./common/i18n";
 // eslint-disable-next-line import/order
 import App from "./App";
 import "./index.css";
+import queryClient from "./utils/queryClient";
 
 initializeAxios();
 
@@ -17,9 +19,11 @@ const root = createRoot(document.getElementById("root"));
 
 root.render(
   <React.StrictMode>
-    <BrowserRouter>
-      <ToastContainer />
-      <App />
-    </BrowserRouter>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <ToastContainer />
+        <App />
+      </BrowserRouter>
+    </QueryClientProvider>
   </React.StrictMode>
 );
