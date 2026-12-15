@@ -1,25 +1,42 @@
 import { Left } from "neetoicons";
 import { Typography } from "neetoui";
+import { AiOutlineShoppingCart } from "react-icons/ai";
 import { useHistory } from "react-router-dom";
 
-const Header = ({ title, shouldShowBackButton = true, actionBlock }) => {
+const Header = ({
+  title,
+  shouldShowBackButton = true,
+  actionBlock,
+  cartItemsCount = 0,
+}) => {
   const history = useHistory();
 
   return (
-    <div className="m-2">
-      <div className="flex items-center">
-        {shouldShowBackButton && (
-          <Left
-            className="hover:neeto-ui-bg-gray-400 neeto-ui-rounded-full mr-6 cursor-pointer"
-            onClick={history.goBack}
-          />
-        )}
-        <Typography style="h1" weight="semibold">
-          {title}
-        </Typography>
+    <div className="flex flex-col">
+      <div className="flex items-center justify-between p-4">
+        <div className="flex items-center space-x-3">
+          {shouldShowBackButton && (
+            <Left
+              className="cursor-pointer"
+              size={24}
+              onClick={() => history.goBack()}
+            />
+          )}
+          <Typography style="h2">{title}</Typography>
+        </div>
+        <div className="flex items-end space-x-4">
+          {actionBlock}
+          <div className="flex flex-col items-center">
+            {cartItemsCount > 0 && (
+              <span className="min-w-5 flex h-5 items-center justify-center rounded-full border px-1 text-xs">
+                {cartItemsCount}
+              </span>
+            )}
+            <AiOutlineShoppingCart size="2rem" />
+          </div>
+        </div>
       </div>
-      {actionBlock}
-      <hr className="neeto-ui-bg-black h-1" />
+      <hr />
     </div>
   );
 };
