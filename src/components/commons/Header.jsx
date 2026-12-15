@@ -1,17 +1,14 @@
-import { useContext } from "react";
-
 import { Left } from "neetoicons";
 import { Typography } from "neetoui";
 import { AiOutlineShoppingCart } from "react-icons/ai";
 import { useHistory } from "react-router-dom";
 
-import CartItemsContext from "../../contexts/CartItemsContext";
+import useCartItemsStore from "../../stores/useCartItemsStore";
 
 const Header = ({ title, shouldShowBackButton = true, actionBlock }) => {
   const history = useHistory();
-  const [cartItems] = useContext(CartItemsContext);
 
-  const cartItemsCount = cartItems.length;
+  const cartItemsCount = useCartItemsStore(({ cartItems }) => cartItems.length);
 
   return (
     <div className="flex flex-col">

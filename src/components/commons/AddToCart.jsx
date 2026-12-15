@@ -1,27 +1,26 @@
-import { useContext } from "react";
-
 import { Button } from "neetoui";
-import { without } from "ramda";
+import { shallow } from "zustand/shallow";
 
-import CartItemsContext from "../../contexts/CartItemsContext";
+import useCartItemsStore from "../../stores/useCartItemsStore";
 
 const AddToCart = ({ slug }) => {
-  const [cartItems, setCartItems] = useContext(CartItemsContext);
+  const { isInCart, toggleIsInCart } = useCartItemsStore(
+    store => ({
+      isInCart: store.cartItems.includes(slug),
+      toggleIsInCart: store.toggleIsInCart,
+    }),
+    shallow
+  );
 
   const handleClick = event => {
     event.stopPropagation();
     event.preventDefault();
-
-    setCartItems(prevCartItems =>
-      prevCartItems.includes(slug)
-        ? without([slug], prevCartItems)
-        : [slug, ...prevCartItems]
-    );
+    toggleIsInCart(slug);
   };
 
   return (
     <Button
-      label={cartItems.includes(slug) ? "Remove from cart" : "Add to cart"}
+      label={isInCart ? "Remove from cart" : "Add to cart"}
       size="large"
       onClick={handleClick}
     />
