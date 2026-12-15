@@ -7,7 +7,7 @@ import { useHistory, useParams } from "react-router-dom";
 import Carousel from "./Carousel";
 
 import productsApi from "../../apis/products";
-import { Header, PageLoader, PageNotFound } from "../commons";
+import { AddToCart, Header, PageLoader, PageNotFound } from "../commons";
 
 const Product = () => {
   const { slug } = useParams();
@@ -84,6 +84,7 @@ const Product = () => {
           <Typography>MRP: ${mrp}</Typography>
           <Typography weight="semibold">Offer Price: ${offerPrice}</Typography>
           <Typography>{discountPercentage}% off</Typography>
+          <AddToCart slug={slug} />
         </div>
       </div>
     </div>

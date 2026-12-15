@@ -1,16 +1,9 @@
 import { Typography } from "neetoui";
 import { Link } from "react-router-dom";
 
-import AddToCart from "../AddToCart";
+import { AddToCart } from "../commons";
 
-const ProductListItem = ({
-  imageUrl,
-  name,
-  offerPrice,
-  slug,
-  isInCart,
-  toggleIsInCart,
-}) => (
+const ProductListItem = ({ imageUrl, name, offerPrice, slug }) => (
   <Link
     className="neeto-ui-border-black neeto-ui-rounded-xl flex w-48 flex-col items-center justify-between border p-4"
     to={`/products/${slug}`}
@@ -18,7 +11,7 @@ const ProductListItem = ({
     <img alt={name} className="h-32 w-full object-contain" src={imageUrl} />
     <Typography style="h5">{name}</Typography>
     <Typography style="body1">₹{offerPrice}</Typography>
-    <AddToCart isInCart={isInCart} toggleIsInCart={toggleIsInCart} />
+    <AddToCart {...{ slug }} />
   </Link>
 );
 
