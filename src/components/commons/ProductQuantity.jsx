@@ -1,6 +1,7 @@
 import { useRef } from "react";
 
 import { Input, Button, Toastr } from "neetoui";
+import { useTranslation } from "react-i18next";
 
 import TooltipWrapper from "./TooltipWrapper";
 
@@ -8,6 +9,8 @@ import { VALID_COUNT_REGEX } from "../constants";
 import useSelectedQuantity from "../hooks/useSelectedQuantity";
 
 const ProductQuantity = ({ slug, availableQuantity }) => {
+  const { t } = useTranslation();
+
   const { selectedQuantity, setSelectedQuantity } = useSelectedQuantity(slug);
 
   const countInputFocus = useRef(null);
@@ -21,7 +24,7 @@ const ProductQuantity = ({ slug, availableQuantity }) => {
     const isNotValidInputQuantity = parseInt(value, 10) > availableQuantity;
 
     if (isNotValidInputQuantity) {
-      Toastr.error(`Only ${availableQuantity} units are available`, {
+      Toastr.error(t("error.quantityLimit", { count: availableQuantity }), {
         autoClose: 2000,
       });
 
@@ -58,7 +61,7 @@ const ProductQuantity = ({ slug, availableQuantity }) => {
         onClick={preventNavigation}
       />
       <TooltipWrapper
-        content="Reached maximum units"
+        content={t("reachedMaximumUnits")}
         position="top"
         showTooltip={isNotValidQuantity}
       >

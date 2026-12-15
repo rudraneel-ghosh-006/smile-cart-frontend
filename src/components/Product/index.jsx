@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { Left } from "neetoicons";
 import { Button, Typography } from "neetoui";
+import { useTranslation } from "react-i18next";
 import { useHistory, useParams } from "react-router-dom";
 
 import Carousel from "./Carousel";
@@ -14,6 +15,8 @@ import useSelectedQuantity from "../hooks/useSelectedQuantity";
 const Product = () => {
   const { slug } = useParams();
   const history = useHistory();
+
+  const { t } = useTranslation();
 
   const { selectedQuantity, setSelectedQuantity } = useSelectedQuantity(slug);
 
@@ -85,14 +88,16 @@ const Product = () => {
           <Typography style="h2" weight="semibold">
             {name}
           </Typography>
-          <Typography>MRP: ₹{mrp}</Typography>
-          <Typography weight="semibold">Offer Price: ₹{offerPrice}</Typography>
-          <Typography>{discountPercentage}% off</Typography>
+          <Typography>{t("mrp", { mrp })}</Typography>
+          <Typography weight="semibold">
+            {t("offerPrice", { offerPrice })}
+          </Typography>
+          <Typography>{t("discountRate", { discountPercentage })}</Typography>
           <div className="flex space-x-10">
             <AddToCart {...{ availableQuantity, slug }} />
             <Button
               className="bg-neutral-800 hover:bg-neutral-950"
-              label="Buy now"
+              label={t("buyNow")}
               size="large"
               to={routes.checkout}
               onClick={() => setSelectedQuantity(selectedQuantity || 1)}
