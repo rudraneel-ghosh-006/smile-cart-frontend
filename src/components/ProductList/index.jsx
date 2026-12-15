@@ -7,22 +7,29 @@ import { isEmpty } from "ramda";
 import ProductListItem from "./ProductListItem";
 
 import productsApi from "../../apis/products";
+import useDebounce from "../../hooks/useDebounce";
 import { Header, PageLoader } from "../commons";
 
 const ProductList = () => {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchKey, setSearchKey] = useState("");
+  const [isError, setIsError] = useState(false);
+
+  const debouncedSearchKey = useDebounce(searchKey);
 
   const fetchProducts = async () => {
     try {
+      setIsError(false);
+
       const { products } = await productsApi.fetch({
-        searchTerm: searchKey,
+        searchTerm: debouncedSearchKey,
       });
 
       setProducts(products);
-    } catch (error) {
-      console.error("Error fetching products:", error);
+    } catch {
+      setIsError(true);
+      setProducts([]);
     } finally {
       setIsLoading(false);
     }
@@ -31,7 +38,7 @@ const ProductList = () => {
   useEffect(() => {
     setIsLoading(true);
     fetchProducts();
-  }, [searchKey]);
+  }, [debouncedSearchKey]);
 
   return (
     <div className="flex flex-col">
@@ -49,6 +56,8 @@ const ProductList = () => {
       />
       {isLoading ? (
         <PageLoader />
+      ) : isError ? (
+        <NoData title="Unable to fetch products" />
       ) : isEmpty(products) ? (
         <NoData title="No products to show" />
       ) : (
