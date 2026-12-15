@@ -3,9 +3,21 @@ import { useEffect, useState } from "react";
 import classNames from "classnames";
 import { Left, Right } from "neetoicons";
 import { Button } from "neetoui";
+import { append } from "ramda";
+import { useParams } from "react-router-dom";
 
-const Carousel = ({ imageUrls, title }) => {
+import { useShowProduct } from "../../hooks/reactQuery/useProductsApi";
+
+const Carousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  const { slug } = useParams();
+
+  const { data: { imageUrl, imageUrls: partialImageUrls, name } = {} } =
+    useShowProduct(slug);
+
+  const imageUrls = append(imageUrl, partialImageUrls);
+
   useEffect(() => {
     const intervalId = setInterval(() => {
       setCurrentIndex(prevIndex => (prevIndex + 1) % imageUrls.length);
@@ -36,7 +48,7 @@ const Carousel = ({ imageUrls, title }) => {
           onClick={handlePrevious}
         />
         <img
-          alt={title}
+          alt={name}
           className="max-w-56 h-56 max-h-56 w-56"
           src={imageUrls[currentIndex]}
         />

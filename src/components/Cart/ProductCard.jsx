@@ -7,19 +7,12 @@ import { Trans, useTranslation } from "react-i18next";
 import useCartItemsStore from "../../stores/useCartItemsStore";
 import ProductQuantity from "../commons/ProductQuantity";
 
-const ProductCard = ({
-  slug,
-  imageUrl,
-  offerPrice,
-  mrp,
-  name,
-  availableQuantity,
-}) => {
+const ProductCard = ({ slug, imageUrl, offerPrice, mrp, name }) => {
   const [shouldShowDeleteAlert, setShouldShowDeleteAlert] = useState(false);
 
   const { t } = useTranslation();
 
-  // Use the standard Zustand selector to retrieve the action.
+  // Keep the standard Zustand selector so the delete action continues working.
   const removeCartItem = useCartItemsStore(state => state.removeCartItem);
 
   return (
@@ -36,7 +29,7 @@ const ProductCard = ({
           </Typography>
         </div>
         <div className="flex items-center space-x-2">
-          <ProductQuantity {...{ availableQuantity, slug }} />
+          <ProductQuantity {...{ slug }} />
           <Delete
             className="cursor-pointer"
             onClick={() => setShouldShowDeleteAlert(true)}

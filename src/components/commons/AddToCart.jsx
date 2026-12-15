@@ -6,7 +6,7 @@ import ProductQuantity from "./ProductQuantity";
 
 import useSelectedQuantity from "../hooks/useSelectedQuantity";
 
-const AddToCart = ({ slug, availableQuantity }) => {
+const AddToCart = ({ slug }) => {
   const { t } = useTranslation();
 
   const { selectedQuantity, setSelectedQuantity } = useSelectedQuantity(slug);
@@ -22,7 +22,7 @@ const AddToCart = ({ slug, availableQuantity }) => {
     return <Button label={t("addToCart")} size="large" onClick={handleClick} />;
   }
 
-  return <ProductQuantity {...{ slug, availableQuantity }} />;
+  return <ProductQuantity {...{ slug }} />;
 };
 
 export default AddToCart;
