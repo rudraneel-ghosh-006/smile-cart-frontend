@@ -9,6 +9,7 @@ import ProductListItem from "./ProductListItem";
 
 import productsApi from "../../apis/products";
 import useDebounce from "../../hooks/useDebounce";
+import withTitle from "../../utils/withTitle";
 import { Header, PageLoader } from "../commons";
 
 const ProductList = () => {
@@ -74,4 +75,4 @@ const ProductList = () => {
   );
 };
 
-export default ProductList;
+export default withTitle(ProductList);

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import i18n from "i18next";
 import { Left } from "neetoicons";
 import { Button, Typography } from "neetoui";
 import { useTranslation } from "react-i18next";
@@ -9,6 +10,7 @@ import Carousel from "./Carousel";
 
 import productsApi from "../../apis/products";
 import routes from "../../routes";
+import withTitle from "../../utils/withTitle";
 import { AddToCart, Header, PageLoader, PageNotFound } from "../commons";
 import useSelectedQuantity from "../hooks/useSelectedQuantity";
 
@@ -109,4 +111,4 @@ const Product = () => {
   );
 };
 
-export default Product;
+export default withTitle(Product, i18n.t("product"));

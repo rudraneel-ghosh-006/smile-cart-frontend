@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import i18n from "i18next";
 import { NoData, Toastr } from "neetoui";
 import { isEmpty, keys } from "ramda";
 import { useTranslation } from "react-i18next";
@@ -9,6 +10,7 @@ import ProductCard from "./ProductCard";
 
 import productsApi from "../../apis/products";
 import useCartItemsStore from "../../stores/useCartItemsStore";
+import withTitle from "../../utils/withTitle";
 import { Header, PageLoader } from "../commons";
 import { MRP, OFFER_PRICE } from "../constants";
 import { cartTotalOf } from "../utils";
@@ -90,4 +92,4 @@ const Cart = () => {
   );
 };
 
-export default Cart;
+export default withTitle(Cart, i18n.t("cart.title"));
