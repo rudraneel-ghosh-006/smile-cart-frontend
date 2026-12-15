@@ -1,30 +1,25 @@
 import { Button } from "neetoui";
-import { shallow } from "zustand/shallow";
+import { isNil } from "ramda";
 
-import useCartItemsStore from "../../stores/useCartItemsStore";
+import ProductQuantity from "./ProductQuantity";
 
-const AddToCart = ({ slug }) => {
-  const { isInCart, toggleIsInCart } = useCartItemsStore(
-    store => ({
-      isInCart: store.cartItems.includes(slug),
-      toggleIsInCart: store.toggleIsInCart,
-    }),
-    shallow
-  );
+import useSelectedQuantity from "../hooks/useSelectedQuantity";
+
+const AddToCart = ({ slug, availableQuantity }) => {
+  const { selectedQuantity, setSelectedQuantity } = useSelectedQuantity(slug);
 
   const handleClick = event => {
     event.stopPropagation();
     event.preventDefault();
-    toggleIsInCart(slug);
+
+    setSelectedQuantity(1);
   };
 
-  return (
-    <Button
-      label={isInCart ? "Remove from cart" : "Add to cart"}
-      size="large"
-      onClick={handleClick}
-    />
-  );
+  if (isNil(selectedQuantity)) {
+    return <Button label="Add to cart" size="large" onClick={handleClick} />;
+  }
+
+  return <ProductQuantity {...{ slug, availableQuantity }} />;
 };
 
 export default AddToCart;

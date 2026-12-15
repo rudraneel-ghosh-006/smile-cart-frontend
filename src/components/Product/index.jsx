@@ -54,7 +54,7 @@ const Product = () => {
     return <PageNotFound />;
   }
 
-  const { name, mrp, offerPrice, imageUrls } = product;
+  const { name, mrp, offerPrice, imageUrls, availableQuantity } = product;
 
   const discountPercentage = mrp
     ? (((mrp - offerPrice) / mrp) * 100).toFixed(0)
@@ -84,7 +84,7 @@ const Product = () => {
           <Typography>MRP: ${mrp}</Typography>
           <Typography weight="semibold">Offer Price: ${offerPrice}</Typography>
           <Typography>{discountPercentage}% off</Typography>
-          <AddToCart slug={slug} />
+          <AddToCart {...{ availableQuantity, slug }} />
         </div>
       </div>
     </div>

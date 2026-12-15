@@ -1,16 +1,26 @@
-import { without } from "ramda";
+import { isNotEmpty } from "@bigbinary/neeto-cist";
+import { assoc, dissoc } from "ramda";
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
-const useCartItemsStore = create(set => ({
-  cartItems: [],
+const useCartItemsStore = create(
+  persist(
+    set => ({
+      cartItems: {},
 
-  toggleIsInCart: slug => {
-    set(({ cartItems }) => ({
-      cartItems: cartItems.includes(slug)
-        ? without([slug], cartItems)
-        : [slug, ...cartItems],
-    }));
-  },
-}));
+      setSelectedQuantity: (slug, quantity) =>
+        set(({ cartItems }) => {
+          if (quantity <= 0 && isNotEmpty(quantity)) {
+            return { cartItems: dissoc(slug, cartItems) };
+          }
+
+          return {
+            cartItems: assoc(slug, String(quantity), cartItems),
+          };
+        }),
+    }),
+    { name: "cart-items-store" }
+  )
+);
 
 export default useCartItemsStore;
