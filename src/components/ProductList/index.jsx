@@ -63,6 +63,22 @@ const ProductList = () => {
     return <PageLoader />;
   }
 
+  let productListContent;
+
+  if (isError) {
+    productListContent = <NoData title={t("unableToFetchProducts")} />;
+  } else if (isEmpty(products)) {
+    productListContent = <NoData title={t("noProductsToShow")} />;
+  } else {
+    productListContent = (
+      <div className="grid grid-cols-2 justify-items-center gap-y-8 p-4 md:grid-cols-3 md:grid-cols-3 lg:grid-cols-4">
+        {products.map(product => (
+          <ProductListItem key={product.slug} {...product} />
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col">
       <Header
@@ -82,17 +98,7 @@ const ProductList = () => {
           />
         }
       />
-      {isError ? (
-        <NoData title={t("unableToFetchProducts")} />
-      ) : isEmpty(products) ? (
-        <NoData title={t("noProductsToShow")} />
-      ) : (
-        <div className="grid grid-cols-2 justify-items-center gap-y-8 p-4 md:grid-cols-3 lg:grid-cols-4">
-          {products.map(product => (
-            <ProductListItem key={product.slug} {...product} />
-          ))}
-        </div>
-      )}
+      {productListContent}
       <div className="mb-5 self-end">
         <Pagination
           count={totalProductsCount}
