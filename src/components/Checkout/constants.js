@@ -48,3 +48,5 @@ export const CHECKOUT_FORM_VALIDATION_SCHEMA = yup.object().shape({
 
   zipCode: yup.number().required(i18n.t("validations.zipCodeRequired")),
 });
+
+export const CHECKOUT_LOCAL_STORAGE_KEY = "checkoutUserDetails";
